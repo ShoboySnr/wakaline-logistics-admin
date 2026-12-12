@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
-import { Calculator, LayoutGrid, MapPin, Navigation, Package } from "lucide-react";
+import { Calculator, LayoutGrid, MapPin, Navigation, Package, Printer } from "lucide-react";
 import { useCalculateMetter, type MetterResult } from "@/src/api/metter";
 import { formatNaira } from "@/src/helpers/format";
 import { errorMessage } from "@/src/helpers/request";
@@ -18,12 +18,10 @@ const ZONES: { code: string; title: string; areas: string }[] = [
   { code: "D", title: "Mainland — Festac & Mile 2", areas: "Festac, Amuwo Odofin, Mile 2, Apple Junction, Ago Palace" },
   { code: "E", title: "Island — VI, Ikoyi & Lagos Island", areas: "Ikoyi, Banana Island, Parkview, Osborne, Falomo, Obalende, Victoria Island, Adeola Odeku, Ozumba Mbadiwe, Oniru, Lagos Island, Marina, CMS, Onikan, Balogun, Idumota" },
   { code: "F", title: "Island — Lekki Phase 1 & 2, VGC & Chevron", areas: "Lekki Phase 1 & 2, Ikate, Elegushi, Ilasan, Osapa London, Igbo Efon, Idado, Agungi, VGC, Ikota, Chevron, Orchid Road" },
-  { code: "G", title: "Island — Sangotedo, Epe & Ibeju-Lekki", areas: "Sangotedo, Monastery, Novare Mall, Awoyaya, Abijo, Epe, Ibeju-Lekki, Bogije, Eleko, Dangote Refinery, Lekki Free Zone" },
   { code: "H", title: "Interstate — Berger & Ojodu", areas: "Ojodu, Akiode, Berger, Ojodu Berger, Warewa, Arepo, Magboro" },
-  { code: "I", title: "Interstate — Ikorodu & Ota", areas: "Ikorodu, Agric, Owutu, Ijede, Imota, Ibeshe, Ota, Agbara, Lusada, Ijoko, Toll Gate, Ogijo" },
-  { code: "J", title: "Mainland — Ojo & Badagry Axis", areas: "Satellite Town, Alaba, Ojo, Okokomaiko, Badagry, Ajangbadi, Iyana Iba" },
+  { code: "I", title: "Interstate — Ikorodu", areas: "Ikorodu, Agric, Owutu, Ijede, Imota, Ibeshe" },
   { code: "K", title: "Island — Ajah & Alpha Beach", areas: "Ajah, Badore, Abraham Adesanya, Lekki Gardens, Alpha Beach" },
-  { code: "L", title: "Mainland — Oshodi, Isolo & Apapa", areas: "Oshodi, Bolade, Shogunle, Isolo, Okota, Ejigbo, Cele, Ajao Estate, Bucknor, Apapa, Ajegunle, Kirikiri, Orile, Tincan" },
+  { code: "L", title: "Mainland — Oshodi & Isolo", areas: "Oshodi, Bolade, Shogunle, Isolo, Okota, Ejigbo, Cele, Ajao Estate, Bucknor" },
 ];
 
 function MetterContent() {
@@ -56,13 +54,13 @@ function MetterContent() {
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Metter</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Calculate a bike-courier delivery fee by pickup and dropoff zones.</p>
         </div>
-        <Link href="/dashboard/metter/zoning" className="btn-secondary">
+        <Link href="/dashboard/metter/zoning" className="btn-secondary print:hidden">
           <LayoutGrid className="w-4 h-4" />
           Zoning Pricing
         </Link>
       </div>
 
-      <div className="card p-5">
+      <div className="card p-5 print:hidden">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="label">Pickup location</label>
@@ -81,9 +79,14 @@ function MetterContent() {
 
       {result && (
         <div className="card">
-          <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700">
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Metter reading</h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400">Zone-based delivery fee for this route.</p>
+          <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Metter reading</h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Zone-based delivery fee for this route.</p>
+            </div>
+            <button onClick={() => window.print()} className="btn-secondary print:hidden">
+              <Printer className="w-4 h-4" /> Print
+            </button>
           </div>
           <div className="p-5 space-y-4">
             <div className="rounded-lg border border-gray-200 dark:border-gray-700 p-4">
@@ -120,7 +123,7 @@ function MetterContent() {
 
             <Link
               href={`/dashboard/orders/new?pickup=${encodeURIComponent(result.pickup.formatted_address)}&dropoff=${encodeURIComponent(result.delivery.formatted_address)}`}
-              className="btn-secondary"
+              className="btn-secondary print:hidden"
             >
               <Package className="w-4 h-4" />
               Create order with these addresses
@@ -129,7 +132,7 @@ function MetterContent() {
         </div>
       )}
 
-      <div className="card p-5">
+      <div className="card p-5 print:hidden">
         <h3 className="text-sm font-bold text-gray-900 dark:text-white">Delivery zones</h3>
         <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">Lagos is split into 12 zones. The fee is based on the pickup and dropoff zones.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">

@@ -148,7 +148,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className={`min-h-screen ${isDarkMode ? "dark" : ""}`}>
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-        <div className={`fixed inset-0 z-40 lg:hidden ${sidebarOpen ? "block" : "hidden"}`}>
+        <div className={`fixed inset-0 z-40 lg:hidden print:hidden ${sidebarOpen ? "block" : "hidden"}`}>
           <div className="fixed inset-0 bg-gray-600/75" onClick={() => setSidebarOpen(false)} />
           <div className="fixed inset-y-0 left-0 flex flex-col w-64 bg-white dark:bg-gray-800">
             <div className="flex items-center justify-between h-16 px-4 border-b border-gray-200 dark:border-gray-700">
@@ -162,7 +162,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
 
-        <div className={`hidden lg:fixed lg:inset-y-0 lg:flex lg:flex-col transition-all duration-300 ${sidebarMinimized ? "lg:w-20" : "lg:w-64"}`}>
+        <div className={`hidden lg:fixed lg:inset-y-0 lg:flex lg:flex-col transition-all duration-300 print:hidden ${sidebarMinimized ? "lg:w-20" : "lg:w-64"}`}>
           <div className="flex flex-col flex-1 min-h-0 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700">
             <div className="flex items-center justify-between h-16 px-4 border-b border-gray-200 dark:border-gray-700">
               {!sidebarMinimized && <Logo />}
@@ -179,8 +179,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </div>
 
-        <div className={`transition-all duration-300 ${sidebarMinimized ? "lg:pl-20" : "lg:pl-64"}`}>
-          <header className="sticky top-0 z-10 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <div className={`transition-all duration-300 print:!pl-0 ${sidebarMinimized ? "lg:pl-20" : "lg:pl-64"}`}>
+          <header className="sticky top-0 z-10 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 print:hidden">
             <div className="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
               <button onClick={() => setSidebarOpen(true)} className="text-gray-500 hover:text-gray-700 lg:hidden">
                 <Menu className="w-6 h-6" />
