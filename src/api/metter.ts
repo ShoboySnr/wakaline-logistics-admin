@@ -21,3 +21,24 @@ export const useCalculateMetter = () =>
     mutationFn: (body: MetterInput) =>
       request<ApiResponse<MetterResult>>("/metter/calculate", { method: "POST", body }).then((res) => res.data),
   });
+
+export interface ZoneFee {
+  code: string;
+  title: string;
+  area: string;
+  distance_km: number | null;
+  delivery_fee: number | null;
+  available: boolean;
+}
+
+export interface ZoningResult {
+  pickup: { address: string; formatted_address: string; zone: string | null };
+  currency: string;
+  zones: ZoneFee[];
+}
+
+export const useZoningPrice = () =>
+  useMutation({
+    mutationFn: (body: { pickup_address: string }) =>
+      request<ApiResponse<ZoningResult>>("/metter/zoning", { method: "POST", body }).then((res) => res.data),
+  });

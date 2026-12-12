@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { Calculator, MapPin, Navigation, Package } from "lucide-react";
+import { Calculator, LayoutGrid, MapPin, Navigation, Package } from "lucide-react";
 import { useCalculateMetter, type MetterResult } from "@/src/api/metter";
 import { formatNaira } from "@/src/helpers/format";
 import { errorMessage } from "@/src/helpers/request";
 import useNotify from "@/src/hooks/useNotify";
 import DocumentTitle from "@/src/components/atoms/DocumentTitle";
+import LoadingSpinner from "@/src/components/atoms/LoadingSpinner";
 import AddressAutocomplete from "@/src/components/atoms/AddressAutocomplete";
 
 const ZONES: { code: string; title: string; areas: string }[] = [
@@ -25,7 +26,7 @@ const ZONES: { code: string; title: string; areas: string }[] = [
   { code: "L", title: "Mainland — Oshodi, Isolo & Apapa", areas: "Oshodi, Bolade, Shogunle, Isolo, Okota, Ejigbo, Cele, Ajao Estate, Bucknor, Apapa, Ajegunle, Kirikiri, Orile, Tincan" },
 ];
 
-export default function MetterPage() {
+function MetterContent() {
   const notify = useNotify();
   const calculate = useCalculateMetter();
   const [pickup, setPickup] = useState("");
@@ -55,6 +56,10 @@ export default function MetterPage() {
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Metter</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Calculate a bike-courier delivery fee by pickup and dropoff zones.</p>
         </div>
+        <Link href="/dashboard/metter/zoning" className="btn-secondary">
+          <LayoutGrid className="w-4 h-4" />
+          Zoning Pricing
+        </Link>
       </div>
 
       <div className="card p-5">
@@ -140,5 +145,13 @@ export default function MetterPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function MetterPage() {
+  return (
+    <Suspense fallback={<LoadingSpinner />}>
+      <MetterContent />
+    </Suspense>
   );
 }
