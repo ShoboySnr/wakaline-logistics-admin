@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Bike,
   BarChart3,
+  Calculator,
   ChevronsLeft,
   ChevronsRight,
   CreditCard,
@@ -41,6 +42,7 @@ interface NavigationItem {
 const navigation: NavigationItem[] = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Orders", href: "/dashboard/orders", icon: Package },
+  { name: "Metter", href: "/dashboard/metter", icon: Calculator },
   { name: "Payments", href: "/dashboard/payments", icon: Wallet },
   { name: "Clients", href: "/dashboard/clients", icon: Users },
   { name: "Riders", href: "/dashboard/riders", icon: Bike },
