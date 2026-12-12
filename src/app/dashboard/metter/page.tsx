@@ -8,7 +8,6 @@ import { formatNaira } from "@/src/helpers/format";
 import { errorMessage } from "@/src/helpers/request";
 import useNotify from "@/src/hooks/useNotify";
 import DocumentTitle from "@/src/components/atoms/DocumentTitle";
-import LoadingSpinner from "@/src/components/atoms/LoadingSpinner";
 import AddressAutocomplete from "@/src/components/atoms/AddressAutocomplete";
 
 const ZONES: { code: string; title: string; areas: string }[] = [
@@ -48,76 +47,64 @@ export default function MetterPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
+    <div className="space-y-6">
       <DocumentTitle title="Metter" />
 
-      <div className="flex items-center gap-3">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary"><Calculator className="h-5 w-5" /></span>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 dark:text-white">Metter</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">Calculate a bike-courier delivery fee by pickup and dropoff.</p>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Metter</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Calculate a bike-courier delivery fee by pickup and dropoff zones.</p>
         </div>
       </div>
 
-      <div className="card p-6">
-        <div className="grid gap-4 sm:grid-cols-2">
+      <div className="card p-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="label">Pickup location</label>
-            <AddressAutocomplete
-              id="metter_pickup"
-              value={pickup}
-              onChange={setPickup}
-              placeholder="e.g. Ikeja, Ogba, Lekki Phase 1"
-              className="input"
-            />
+            <AddressAutocomplete id="metter_pickup" value={pickup} onChange={setPickup} placeholder="e.g. Ikeja, Ogba, Lekki Phase 1" className="input" />
           </div>
           <div>
             <label className="label">Dropoff location</label>
-            <AddressAutocomplete
-              id="metter_dropoff"
-              value={dropoff}
-              onChange={setDropoff}
-              placeholder="e.g. Lekki Phase 1, Surulere, Victoria Island"
-              className="input"
-            />
+            <AddressAutocomplete id="metter_dropoff" value={dropoff} onChange={setDropoff} placeholder="e.g. Lekki Phase 1, Surulere, Victoria Island" className="input" />
           </div>
         </div>
         <button onClick={run} disabled={calculate.isPending} className="btn-primary mt-4">
-          {calculate.isPending ? <><LoadingSpinner size={16} fullScreen={false} /> Checking price…</> : <><Calculator className="h-4 w-4" /> Calculate</>}
+          <Calculator className="w-4 h-4" />
+          {calculate.isPending ? "Checking price..." : "Calculate"}
         </button>
       </div>
 
       {result && (
-        <div className="card overflow-hidden">
-          <div className="border-b border-gray-100 p-6 dark:border-gray-700">
+        <div className="card">
+          <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700">
             <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Metter reading</h2>
             <p className="text-xs text-gray-500 dark:text-gray-400">Zone-based delivery fee for this route.</p>
           </div>
-          <div className="space-y-4 p-6">
-            <div className="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
+          <div className="p-5 space-y-4">
+            <div className="rounded-lg border border-gray-200 dark:border-gray-700 p-4">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-gray-500">Pickup</p>
-                  <p className="break-words text-sm font-medium text-gray-900 dark:text-white">{result.pickup.formatted_address}</p>
+                  <p className="text-sm font-medium text-gray-900 dark:text-white break-words">{result.pickup.formatted_address}</p>
                   <p className="text-xs text-primary">{result.pickup.zone}</p>
                 </div>
               </div>
               <div className="my-3 ml-2 h-5 border-l-2 border-dashed border-gray-300 dark:border-gray-600" />
               <div className="flex items-start gap-3">
-                <Navigation className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <Navigation className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-gray-500">Dropoff</p>
-                  <p className="break-words text-sm font-medium text-gray-900 dark:text-white">{result.delivery.formatted_address}</p>
+                  <p className="text-sm font-medium text-gray-900 dark:text-white break-words">{result.delivery.formatted_address}</p>
                   <p className="text-xs text-primary">{result.delivery.zone}</p>
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
+              <div className="rounded-lg border border-gray-200 dark:border-gray-700 p-4">
                 <p className="text-xs font-medium text-gray-500">Distance</p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">{result.distance_km}<span className="ml-1 text-base">km</span></p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">{result.distance_km}<span className="text-base ml-1">km</span></p>
               </div>
               <div className="rounded-lg bg-primary p-4 text-white">
                 <p className="text-xs font-medium text-white/80">Delivery fee</p>
@@ -128,22 +115,23 @@ export default function MetterPage() {
 
             <Link
               href={`/dashboard/orders/new?pickup=${encodeURIComponent(result.pickup.formatted_address)}&dropoff=${encodeURIComponent(result.delivery.formatted_address)}`}
-              className="btn-primary w-full"
+              className="btn-secondary"
             >
-              <Package className="h-4 w-4" /> Create order with these addresses
+              <Package className="w-4 h-4" />
+              Create order with these addresses
             </Link>
           </div>
         </div>
       )}
 
-      <div className="card p-6">
+      <div className="card p-5">
         <h3 className="text-sm font-bold text-gray-900 dark:text-white">Delivery zones</h3>
-        <p className="mb-4 text-xs text-gray-500 dark:text-gray-400">Lagos is split into 12 zones. The fee is based on the pickup and dropoff zones.</p>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">Lagos is split into 12 zones. The fee is based on the pickup and dropoff zones.</p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {ZONES.map((z) => (
-            <div key={z.code} className="rounded-lg border border-gray-100 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-800/50">
-              <div className="mb-1.5 flex items-center gap-2">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-white">{z.code}</span>
+            <div key={z.code} className="rounded-lg border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 p-3">
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className="grid place-items-center w-6 h-6 shrink-0 rounded-full bg-primary text-white text-xs font-bold">{z.code}</span>
                 <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">{z.title}</p>
               </div>
               <p className="text-xs leading-relaxed text-gray-500 dark:text-gray-400">{z.areas}</p>
