@@ -85,7 +85,7 @@ function ZoningContent() {
 
       {result && (
         <div className="card">
-          <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-start justify-between gap-3">
+          <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-start justify-between gap-3 print:hidden">
             <div className="flex items-start gap-3 min-w-0">
               <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
               <div className="min-w-0">
