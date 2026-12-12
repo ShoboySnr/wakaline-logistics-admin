@@ -12,16 +12,16 @@ import LoadingSpinner from "@/src/components/atoms/LoadingSpinner";
 import AddressAutocomplete from "@/src/components/atoms/AddressAutocomplete";
 
 const ZONES: { code: string; title: string; areas: string }[] = [
-  { code: "A", title: "Mainland — Ikeja & Alimosho", areas: "Ikeja, Allen, Alausa, Oregun, Opebi, Agege, Dopemu, Ogba, Omole, Iju, Abule Egba, Ikotun, Egbeda, Idimu, Igando, Ayobo, Ipaja, Akowonjo, Alagbado, Gowon Estate" },
-  { code: "B", title: "Mainland — Ketu & Gbagada", areas: "Ketu, Alapere, Ojota, Ogudu, Kosofe, Maryland, Mende, Gbagada, Magodo, Shangisha, Anthony, Palmgroove, Onipanu, Fadeyi, Shomolu, Bariga, Oworonshoki, Ilupeju, Mushin, Mile 12" },
-  { code: "C", title: "Mainland — Yaba, Surulere & Ebute Metta", areas: "Yaba, Surulere, Ojuelegba, Lawanson, Costain, Eric Moore, Bode Thomas, Ebute Metta, Oyingbo, Ijora" },
-  { code: "D", title: "Mainland — Festac & Mile 2", areas: "Festac, Amuwo Odofin, Mile 2, Apple Junction, Ago Palace" },
-  { code: "E", title: "Island — VI, Ikoyi & Lagos Island", areas: "Ikoyi, Banana Island, Parkview, Osborne, Falomo, Obalende, Victoria Island, Adeola Odeku, Ozumba Mbadiwe, Oniru, Lagos Island, Marina, CMS, Onikan, Balogun, Idumota" },
-  { code: "F", title: "Island — Lekki Phase 1 & 2, VGC & Chevron", areas: "Lekki Phase 1 & 2, Ikate, Elegushi, Ilasan, Osapa London, Igbo Efon, Idado, Agungi, VGC, Ikota, Chevron, Orchid Road" },
-  { code: "H", title: "Interstate — Berger & Ojodu", areas: "Ojodu, Akiode, Berger, Ojodu Berger, Warewa, Arepo, Magboro" },
-  { code: "I", title: "Interstate — Ikorodu", areas: "Ikorodu, Agric, Owutu, Ijede, Imota, Ibeshe" },
-  { code: "K", title: "Island — Ajah & Alpha Beach", areas: "Ajah, Badore, Abraham Adesanya, Lekki Gardens, Alpha Beach" },
-  { code: "L", title: "Mainland — Oshodi & Isolo", areas: "Oshodi, Bolade, Shogunle, Isolo, Okota, Ejigbo, Cele, Ajao Estate, Bucknor" },
+  { code: "A", title: "Mainland - Ikeja & Alimosho", areas: "Ikeja, Allen, Alausa, Oregun, Opebi, Agege, Dopemu, Ogba, Omole, Iju, Abule Egba, Ikotun, Egbeda, Idimu, Igando, Ayobo, Ipaja, Akowonjo, Alagbado, Gowon Estate" },
+  { code: "B", title: "Mainland - Ketu & Gbagada", areas: "Ketu, Alapere, Ojota, Ogudu, Kosofe, Maryland, Mende, Gbagada, Magodo, Shangisha, Anthony, Palmgroove, Onipanu, Fadeyi, Shomolu, Bariga, Oworonshoki, Ilupeju, Mushin, Mile 12" },
+  { code: "C", title: "Mainland - Yaba, Surulere & Ebute Metta", areas: "Yaba, Surulere, Ojuelegba, Lawanson, Costain, Eric Moore, Bode Thomas, Ebute Metta, Oyingbo, Ijora" },
+  { code: "D", title: "Mainland - Festac & Mile 2", areas: "Festac, Amuwo Odofin, Mile 2, Apple Junction, Ago Palace" },
+  { code: "E", title: "Island - VI, Ikoyi & Lagos Island", areas: "Ikoyi, Banana Island, Parkview, Osborne, Falomo, Obalende, Victoria Island, Adeola Odeku, Ozumba Mbadiwe, Oniru, Lagos Island, Marina, CMS, Onikan, Balogun, Idumota" },
+  { code: "F", title: "Island - Lekki Phase 1 & 2, VGC & Chevron", areas: "Lekki Phase 1 & 2, Ikate, Elegushi, Ilasan, Osapa London, Igbo Efon, Idado, Agungi, VGC, Ikota, Chevron, Orchid Road" },
+  { code: "H", title: "Berger & Ojodu", areas: "Ojodu, Akiode, Berger, Ojodu Berger" },
+  { code: "I", title: "Ikorodu", areas: "Ikorodu, Agric, Owutu, Ijede, Imota, Ibeshe" },
+  { code: "K", title: "Island - Ajah & Alpha Beach", areas: "Ajah, Badore, Abraham Adesanya, Lekki Gardens, Alpha Beach" },
+  { code: "L", title: "Mainland - Oshodi & Isolo", areas: "Oshodi, Bolade, Shogunle, Isolo, Okota, Ejigbo, Cele, Ajao Estate, Bucknor" },
 ];
 
 function MetterContent() {

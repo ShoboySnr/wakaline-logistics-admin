@@ -64,8 +64,11 @@ function ZoningContent() {
           <Link href="/dashboard/metter" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-primary mb-1 print:hidden">
             <ArrowLeft className="w-4 h-4" /> Metter
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Zoning Pricing</h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Set the delivery price from a pickup zone to every delivery zone, then save.</p>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+            <span className="print:hidden">Zoning Pricing</span>
+            <span className="hidden print:inline">Waka Line Logistics Zone Pricing</span>
+          </h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 print:hidden">Set the delivery price from a pickup zone to every delivery zone, then save.</p>
         </div>
       </div>
 
@@ -112,9 +115,9 @@ function ZoningContent() {
             <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm">
               <thead className="bg-gray-50 dark:bg-gray-900/40">
                 <tr>
-                  {["Zone", "Distance", "Price (₦)"].map((h) => (
-                    <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase whitespace-nowrap">{h}</th>
-                  ))}
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase whitespace-nowrap">Zone</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase whitespace-nowrap print:hidden">Distance</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase whitespace-nowrap">Price (₦)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -130,7 +133,7 @@ function ZoningContent() {
                         </div>
                         <p className="mt-1 ml-8 text-xs leading-relaxed text-gray-500 dark:text-gray-400">{z.areas}</p>
                       </td>
-                      <td className="px-4 py-3 text-gray-600 dark:text-gray-300 whitespace-nowrap align-top">{z.distance_km != null ? `${z.distance_km} km` : "—"}</td>
+                      <td className="px-4 py-3 text-gray-600 dark:text-gray-300 whitespace-nowrap align-top print:hidden">{z.distance_km != null ? `${z.distance_km} km` : "-"}</td>
                       <td className="px-4 py-3 align-top">
                         <input
                           type="number"
@@ -141,9 +144,9 @@ function ZoningContent() {
                           onChange={(e) => setPrices((p) => ({ ...p, [z.zone]: e.target.value }))}
                         />
                         <span className="hidden print:inline font-semibold text-gray-900">
-                          {prices[z.zone] ? formatNaira(Number(prices[z.zone])) : "—"}
+                          {prices[z.zone] ? formatNaira(Number(prices[z.zone])) : "-"}
                         </span>
-                        <p className="mt-1 text-[11px] text-gray-400">
+                        <p className="mt-1 text-[11px] text-gray-400 print:hidden">
                           {z.saved_price != null ? "Saved" : z.calculated_fee != null ? `Suggested ${formatNaira(z.calculated_fee)}` : "Unavailable"}
                         </p>
                       </td>
