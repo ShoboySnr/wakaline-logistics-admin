@@ -24,10 +24,14 @@ export const useCalculateMetter = () =>
 
 export interface ZoneFee {
   code: string;
+  zone: string;
   title: string;
   area: string;
+  areas: string;
   distance_km: number | null;
-  delivery_fee: number | null;
+  calculated_fee: number | null;
+  saved_price: number | null;
+  price: number | null;
   available: boolean;
 }
 
@@ -41,4 +45,10 @@ export const useZoningPrice = () =>
   useMutation({
     mutationFn: (body: { pickup_address: string }) =>
       request<ApiResponse<ZoningResult>>("/metter/zoning", { method: "POST", body }).then((res) => res.data),
+  });
+
+export const useSaveZoningPrices = () =>
+  useMutation({
+    mutationFn: (body: { pickup_zone: string; prices: { delivery_zone: string; price: number | null }[] }) =>
+      request<{ success: boolean; message?: string; saved: number }>("/metter/zoning/save", { method: "POST", body }),
   });
